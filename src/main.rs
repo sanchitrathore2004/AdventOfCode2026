@@ -4,6 +4,7 @@ use std::io::{self, Read};
 fn main() {
     println!("AOC'26 init");
     day_one_a();
+    day_one_b();
 }
 
 fn day_one_a() {
@@ -23,6 +24,33 @@ fn day_one_a() {
     }
 
     frequency.sort_by_key(|x| std::cmp::Reverse(x.0));
+
+    let answer:i128 = frequency.get(0).unwrap().1 * frequency.get(1).unwrap().1 * frequency.get(2).unwrap().1;
+
+    println!();
+
+    println!("Answer: {}", answer);
+
+    return;
+}
+
+fn day_one_b() {
+    let mut input = String::new();
+    let mut map: HashMap<i128, i128> = HashMap::new();
+    let mut frequency: Vec<(i128, i128)> = Vec::new();
+    
+    io::stdin().read_to_string(&mut input).unwrap();
+    
+    let nums: Vec<i128> = input.split_whitespace().map(|x| x.parse().unwrap()).collect();
+    for num in &nums {
+        map.insert(*num, map.get(&num).unwrap_or(&0) + 1);
+    }
+
+    for (num, count) in map.iter() {
+        frequency.push((*count, *num));
+    }
+
+    frequency.sort_by_key(|x| x.0);
 
     let answer:i128 = frequency.get(0).unwrap().1 * frequency.get(1).unwrap().1 * frequency.get(2).unwrap().1;
 
