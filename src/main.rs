@@ -5,6 +5,7 @@ fn main() {
     println!("AOC'26 init");
     day_one_a();
     day_one_b();
+    day_two_a();
 }
 
 fn day_one_a() {
@@ -59,4 +60,36 @@ fn day_one_b() {
     println!("Answer: {}", answer);
 
     return;
+}
+
+fn day_two_a() {
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input).unwrap();
+    let s: String = input.split_whitespace().next().unwrap_or("").into();
+
+    let mut answer: i32 = 0;
+    let mut map: HashMap<char, i32> = HashMap::new();
+    map.insert('r', 0);
+    map.insert('o', 1);
+    map.insert('y', 2);
+    map.insert('g', 3);
+    map.insert('b', 4);
+    map.insert('v', 5);
+
+    let mut curr: i32 = 0;
+    for ch in s.chars() {
+        let next = map.get(&ch).unwrap();
+        if *next > curr {
+            answer = answer + *next -curr;
+        }
+        else {
+            answer = answer + 5 - curr + *next + 1;
+        }
+        curr = *next;
+    }
+
+    println!();
+    println!("Answer: {}", answer);
+
+    return ;
 }
