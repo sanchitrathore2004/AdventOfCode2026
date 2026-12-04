@@ -3,9 +3,10 @@ use std::io::{self, Read};
 
 fn main() {
     println!("AOC'26 init");
-    day_one_a();
-    day_one_b();
-    day_two_a();
+    // day_one_a();
+    // day_one_b();
+    // day_two_a();
+    day_two_b();
 }
 
 fn day_one_a() {
@@ -92,4 +93,52 @@ fn day_two_a() {
     println!("Answer: {}", answer);
 
     return ;
+}
+
+fn day_two_b() {
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input).unwrap();
+
+    let s: String = input.split_whitespace().next().unwrap_or("").into();
+
+    let mut hashmap: HashMap<char, i32> = HashMap::new();
+
+    for ch in s.chars() {
+        hashmap.insert(ch, hashmap.get(&ch).unwrap_or(&0) + 1);
+    }
+
+    let mut new_input: String = String::new();
+
+    let chars: Vec<char> = vec!['r', 'v', 'b', 'g', 'y', 'o'];
+
+    for ch in chars {
+        for _ in 0..*hashmap.get(&ch).unwrap_or(&0) {
+            new_input.push(ch);
+        }
+    }
+
+    let mut answer: i32 = 0;
+    let mut map: HashMap<char, i32> = HashMap::new();
+    map.insert('r', 0);
+    map.insert('o', 1);
+    map.insert('y', 2);
+    map.insert('g', 3);
+    map.insert('b', 4);
+    map.insert('v', 5);
+
+    let mut curr: i32 = 0;
+    for ch in new_input.chars() {
+        let next = map.get(&ch).unwrap();
+        if *next > curr {
+            answer = answer + *next -curr;
+        }
+        else {
+            answer = answer + 5 - curr + *next + 1;
+        }
+        curr = *next;
+    }
+
+    println!();
+    println!("Answer: {}", answer);
+
 }
