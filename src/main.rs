@@ -6,7 +6,8 @@ fn main() {
     // day_one_a();
     // day_one_b();
     // day_two_a();
-    day_two_b();
+    // day_two_b();
+    day_three_a();
 }
 
 fn day_one_a() {
@@ -141,4 +142,35 @@ fn day_two_b() {
     println!();
     println!("Answer: {}", answer);
 
+}
+
+
+fn day_three_a(){
+    let mut input: String = String::new();
+
+    io::stdin().read_to_string(&mut input).unwrap();
+
+    let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
+
+    let mut answer: i32 = 0;
+
+    let n = grid.len();
+    let m = grid[0].len();
+
+    for i in 0..n {
+        for j in 0..m {
+            if grid[i][j] == '#' {
+                for x in j+1..m {
+                    if grid[i][x] == '#' {
+                        let difference = x-j;
+                        if (i+difference < n && j+difference < n && grid[i+difference][j+difference] == '#') && (i+difference < n && grid[i+difference][j] == '#') {
+                            answer = answer + 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    println!();
+    println!("Answer: {}", answer);
 }
